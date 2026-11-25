@@ -3,6 +3,7 @@ import React from "react";
 import { Helmet } from "react-helmet";
 import { appCheck, getBrands2, getBrands3 } from "../../index";
 import { getMarfeelMarket } from "../../marfeel";
+import { getFavicon } from "../../favicon";
 
 const LayoutHelmet = ({
   meta,
@@ -95,41 +96,7 @@ const LayoutHelmet = ({
     };
   }
 
-  // Handle special favicon logic
-  // NOTE: We considered storing our OWN favicons in S3, but Evan decided not to do that because we DON'T know the URL's domain at this point :( which means we'd need to detect it when the page loads (to support CT/Texcom/Midcom) and that might be too late for the page to use it
-  let favHref = "/favicon.ico";
-  if (MARKET_KEY === "TK") {
-    favHref = "https://files.sfchronicle.com/devhub-logos/DHlogos-sm.png";
-  } else if (MARKET_KEY === "Seattle") {
-    favHref =
-      "https://www.seattlepi.com/sites/seattlepi/apple-touch-icon-196x196.png";
-  } else if (MARKET_KEY === "SFC") {
-    favHref =
-      "https://www.sfchronicle.com/sites/premiumsfgate/favicon-32x32.png";
-  } else if (MARKET_KEY === "Houston") {
-    // NOTE: HC is cursed with a tiny favicon until product can fix the higher res one
-    favHref =
-      "https://www.houstonchronicle.com/sites/premiumchron/favicon-32x32.png";
-  } else if (MARKET_KEY === "SanAntonio") {
-    // NOTE: EN is cursed with a tiny favicon until product can fix the higher res one
-    favHref = "https://www.expressnews.com/sites/premiummysa/favicon.ico";
-  } else if (MARKET_KEY === "Albany") {
-    favHref =
-      "https://www.timesunion.com/sites/timesunion/apple-touch-icon-152x152.png";
-  } else if (MARKET_KEY === "CT") {
-    favHref = "https://www.ctinsider.com/sites/premiumctpost/favicon-32x32.png";
-  } else if (MARKET_KEY === "Texcom") {
-    // TODO: Fill this in when the sites get swapped
-  } else if (MARKET_KEY === "Midcom") {
-    // TODO: Fill this in when the sites get swapped
-  } else if (MARKET_KEY === "Austin") {
-    favHref =
-      "https://www.statesman.com/sites/statesman/apple-touch-icon-196x196.png";
-  }
-  else if (MARKET_KEY === "Dallas") {
-    favHref =
-      "https://www.dallasnews.com/sites/dallasnews/apple-touch-icon-196x196.png";
-  }
+  const favHref = getFavicon(MARKET_KEY);
 
   // Set section with fallback
   let articleSection = "Local";

@@ -269,6 +269,7 @@ let { getTopper } = require("./topper");
 let { getBlueconic } = require("./blueconic");
 let { getMarfeelMarket } = require("./marfeel");
 let { pollForAccount } = require("./accountswap");
+let { getFavicon } = require("./favicon");
 
 module.exports = {
   appCheck,
@@ -285,4 +286,5 @@ module.exports = {
   getBlueconic,
   pollForAccount,
   getMarfeelMarket,
+  getFavicon,
 };

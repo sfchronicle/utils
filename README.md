@@ -65,6 +65,9 @@ import { blendHDN, getSettings } from 'sfc-utils'
 let settings = getSettings()
 ```
 
+`getFavicon(marketKey)` returns the market's favicon URL, or `/favicon.ico`
+for markets without a specific URL. Use it as the `href` of an icon link.
+
 ## Troubleshooting
 
 Only an issue for the package installed directly from Github:
