@@ -18,7 +18,7 @@ const LayoutScript = ({ domain, marketingVer = 1, newRelic = false }) => {
     domain = domain.replace("https://www.", "").replace(".com", "");
     domainString = `
       var treg = treg || {};
-      treg.url_overide="realm.${domain}.noux.com";
+      treg.url_overide="auth0.${domain}.noux.com";
     `;
   }
   return (
