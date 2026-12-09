@@ -289,6 +289,15 @@ const PreviewConfigProvider = ({
     );
   };
 
+  const moveCollectionItem = (section, itemIndex, direction) => {
+    const items = getPathValue(config, section.path, []);
+    const destination = itemIndex + direction;
+    if (!Number.isInteger(itemIndex) || ![-1, 1].includes(direction) || itemIndex < 0 || itemIndex >= items.length || destination < 0 || destination >= items.length) return;
+    const reordered = [...items];
+    [reordered[itemIndex], reordered[destination]] = [reordered[destination], reordered[itemIndex]];
+    setCollectionItems(section, reordered);
+  };
+
   const markSaved = (savedIds) => {
     setOriginalValues((current) => {
       const next = { ...current };
@@ -332,6 +341,7 @@ const PreviewConfigProvider = ({
       getValue: (path, fallback = '') => getPathValue(config, path, fallback),
       meta,
       markSaved,
+      moveCollectionItem,
       removeCollectionItem,
       setCollectionFieldValue,
       setFieldValue,

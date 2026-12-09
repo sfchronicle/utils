@@ -56,3 +56,24 @@ test('path reads and protocol version are stable', () => {
   assert.equal(getPathValue({}, 'story.title', 'fallback'), 'fallback');
   assert.equal(PREVIEW_CONFIG_PROTOCOL_VERSION, 1);
 });
+
+
+test('moving collection rows preserves complete rows and tracks order for saving', () => {
+  const { react, render } = createReactHarness();
+  const { PreviewConfigProvider } = createPreviewConfigRuntime(react);
+  const section = { id:'photos', type:'collection', title:'Photos', path:'photos', sheetName:'photos', fields:[{columnName:'Caption'}, {columnName:'Image'}] };
+  const rows = [{Caption:'First', Image:'one', extra:'kept'}, {Caption:'Second', Image:'two', extra:'also kept'}];
+  const props = { initialConfig:{photos:rows}, baseSections:[section] };
+  let preview = render(PreviewConfigProvider, props);
+  preview.moveCollectionItem(section, 0, -1);
+  preview = render(PreviewConfigProvider, props);
+  assert.deepEqual(preview.dirtyFields, {});
+  preview.moveCollectionItem(section, 0, 1);
+  preview = render(PreviewConfigProvider, props);
+  assert.deepEqual(preview.getValue('photos'), [rows[1], rows[0]]);
+  assert.deepEqual(preview.dirtyFields.photos.rows, [{Caption:'Second',Image:'two'},{Caption:'First',Image:'one'}]);
+  assert.deepEqual(preview.dirtyFields.photos.originalRows, [{Caption:'First',Image:'one'},{Caption:'Second',Image:'two'}]);
+  preview.moveCollectionItem(section, 1, -1);
+  preview = render(PreviewConfigProvider, props);
+  assert.deepEqual(preview.dirtyFields, {});
+});
